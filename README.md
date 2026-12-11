@@ -5,6 +5,7 @@
 ```bash
 pip install -r requirements.txt
 python run.py            # opens http://localhost:8000 (next free port if 8000 is busy)
+                         # 3D campus digital twin: http://localhost:8000/3d/
 python run.py --reset    # wipe and rebuild the demo year
 python -m unittest -v    # 9 end-to-end tests, at least one per problem (~20 s)
 ```

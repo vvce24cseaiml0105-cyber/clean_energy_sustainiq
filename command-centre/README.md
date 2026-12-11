@@ -7,7 +7,10 @@ This folder is the production build (static files, no install needed).
 
 ## Run locally
 
-Browsers block ES modules on `file://`, so serve the folder:
+It is served by the main app: run `python run.py` in the repo root and open
+http://localhost:8000/3d/ (or use the **3D Campus** button in the app header).
+
+To serve this folder on its own instead (browsers block ES modules on `file://`):
 
 ```bash
 cd command-centre

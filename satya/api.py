@@ -4,7 +4,7 @@ import os
 
 import numpy as np
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
+from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from .config import CEA_FACTORS, DEFAULT_PRICES, DIESEL_KG_CO2_PER_L, DIESEL_KWH_PER_L, hourly_factor_profile
@@ -246,3 +246,15 @@ def index():
 
 
 api.mount("/static", StaticFiles(directory=WEB), name="static")
+
+# 3D campus digital twin (ECOLITH Command Centre), served from the same server at /3d/
+TWIN = os.path.join(ROOT, "command-centre")
+
+
+@api.get("/3d", include_in_schema=False)
+def twin_redirect():
+    return RedirectResponse("/3d/")
+
+
+if os.path.isdir(TWIN):
+    api.mount("/3d", StaticFiles(directory=TWIN, html=True), name="twin")
