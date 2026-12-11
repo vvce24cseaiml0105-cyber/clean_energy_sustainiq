@@ -56,7 +56,7 @@ const mlabel = (m) => MONTHS[+m.slice(5, 7) - 1] + " " + m.slice(2, 4);
 /* ------------------------------------------------------------------ shell */
 const NAV = [
   ["sec", "Ledger"],
-  ["overview", "Overview", "home", "P1-3"], ["data", "Data & upload", "upload", "P1"], ["gaps", "Gap filling", "puzzle", "P4"],
+  ["overview", "Overview", "home", "P1-3"], ["twin", "3D Campus", "cube", "Live"], ["data", "Data & upload", "upload", "P1"], ["gaps", "Gap filling", "puzzle", "P4"],
   ["checks", "Double counting", "scale", "P5"], ["proof", "Proof & verify", "lock", "P6"], ["claims", "Claim checker", "chat", "G"],
   ["sec", "Tools"], ["calc", "Calculator", "calc", "A"], ["efficiency", "Efficiency rank", "trophy", "B"],
   ["sec", "Reduce"], ["planner", "Planner", "sliders", "H"], ["roadmap", "Roadmap", "map", "I"], ["limits", "Limits", "gauge", "J"],
@@ -131,10 +131,12 @@ function tipify(root) {
 new MutationObserver(() => tipify($("#main"))).observe(document.getElementById("main"), { childList: true, subtree: true });
 
 async function render() {
-  const m = $("#main"); m.innerHTML = loading;
+  // Each render gets a fresh container, so a slow page that finishes late cannot overwrite the current one.
+  const main = $("#main"); main.classList.toggle("full", S.view === "twin");
+  const m = document.createElement("div"); m.className = "view"; m.innerHTML = loading; main.replaceChildren(m);
   Object.values(S.charts).forEach((c) => c.destroy()); S.charts = {};
   try { await (VIEWS[S.view] || VIEWS.overview)(m); }
-  catch (e) { m.innerHTML = `<div class="card"><b>Could not load:</b> ${h(e.message)}</div>`; console.error(e); }
+  catch (e) { if (m.isConnected) { m.innerHTML = `<div class="card"><b>Could not load:</b> ${h(e.message)}</div>`; console.error(e); } }
 }
 
 /* ================================================================== OVERVIEW (C) */
@@ -659,6 +661,11 @@ async function vLimits(m) {
   run();
 }
 
-const VIEWS = { overview: vOverview, calc: vCalc, efficiency: vEfficiency, data: vData, gaps: vGaps, checks: vChecks, proof: vProof, claims: vClaims, planner: vPlanner, roadmap: vRoadmap, limits: vLimits };
+/* ================================================================== 3D CAMPUS (digital twin, served at /3d/) */
+function vTwin(m) {
+  m.innerHTML = `<iframe class="twin" src="/3d/" title="3D campus digital twin" allow="fullscreen"></iframe>`;
+}
+
+const VIEWS = { overview: vOverview, twin: vTwin, calc: vCalc, efficiency: vEfficiency, data: vData, gaps: vGaps, checks: vChecks, proof: vProof, claims: vClaims, planner: vPlanner, roadmap: vRoadmap, limits: vLimits };
 window.addEventListener("hashchange", () => { const v = location.hash.slice(1); if (v !== S.view && VIEWS[v]) { S.view = v; renderNav(); render(); } });
 if (S.token) boot(); else showLogin();

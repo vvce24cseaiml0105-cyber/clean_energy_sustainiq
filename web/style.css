@@ -66,6 +66,9 @@ nav a.on { background: var(--brand-2); color: var(--brand); font-weight: 700; }
 nav a .tag { margin-left: auto; font-size: 10px; color: var(--ink-3); font-weight: 600; }
 nav .sec { font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: var(--ink-3); padding: 12px 10px 4px; font-weight: 700; }
 main { overflow-y: auto; padding: 22px 26px 60px; }
+main.full { padding: 0; overflow: hidden; }
+main.full > .view { height: 100%; }
+main .twin { display: block; width: 100%; height: 100%; border: 0; background: #0b1512; }
 .page-title { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; }
 .page-title h2 { margin: 0; font-size: 22px; letter-spacing: -.3px; }
 .page-sub { color: var(--ink-2); margin: 0 0 18px; }
