@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+store/
+data/
+server.log
+*.prof
+prof.out
+p.out
+.venv/
+venv/
+.env
